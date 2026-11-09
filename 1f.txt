@@ -1,0 +1,40 @@
+startNewDay|20-Feb-2026
+
+listEmployees
+listTeams
+listProjects
+
+hire|Angel|14
+hire|Brian|14
+listEmployees
+
+setupTeam|X Troop|Angel 
+listTeams
+
+createProject|P001|21-Feb-2026|15
+createProject|P702|1-Mar-2026|30
+createProject|P103|27-Feb-2026|10
+createProject|P004|28-Feb-2026|1
+
+assign|P103|X Troop
+assign|P004|X Troop
+listProjects
+
+startNewDay|31-Mar-2026
+setupTeam|Team 007|Brian
+assign|P702|Team 007
+
+listProjects
+
+undo
+undo
+listProjects
+
+redo
+listProjects
+assign|P702|X Troop
+
+redo
+listProjects
+
+
