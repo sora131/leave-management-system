@@ -16,6 +16,10 @@ public class Company {
         return instance;
     }
 
+    public Employee findEmployee(String name) {
+        return Employee.searchEmployee(allEmployees, name);
+    }
+
     public void addEmployee(Employee e) {
         allEmployees.add(e);
         Collections.sort(allEmployees);
