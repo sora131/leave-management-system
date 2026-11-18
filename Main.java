@@ -1,87 +1,59 @@
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.util.ArrayDeque;
-import java.util.Deque;
-import java.util.Scanner;
+import java.util.*;
 
 public class Main {
-    public static void main(String[] args) {
-        Scanner console = new Scanner(System.in);
-        System.out.print("Please input the file pathname: ");
-        String path = console.nextLine();
-        Company company = Company.getInstance();
-        Deque<Command> undoStack = new ArrayDeque<>();
-        Deque<Command> redoStack = new ArrayDeque<>();
- 
-        try (Scanner input = new Scanner(new File(path))) {
-            while (input.hasNextLine()) {
-                String line = input.nextLine().trim();
-                if (line.isEmpty()) {
-                    continue;
-                }
- 
-                System.out.println("\n> " + line);
-                String[] parts = line.split("\\|", -1);
-                switch (parts[0]) {
-                    case "startNewDay":
-                        if (SystemDate.getInstance() == null) {
-                            SystemDate.createTheInstance(parts[1]);
-                        } else {
-                            Command dateCommand = new ChangeDateCommand(parts[1]);
-                            dateCommand.execute();
-                            undoStack.push(dateCommand);
-                            redoStack.clear();
-                            System.out.println("Done.");
-                        }
-                        break;
-                    case "hire": {
-                        int annualLeaves = parts.length > 2 ? Integer.parseInt(parts[2]) : 0;
-                        Command command = new HireCommand(company, parts[1], annualLeaves);
-                        command.execute();
-                        undoStack.push(command);
-                        redoStack.clear();
-                        System.out.println("Done.");
-                        break;
-                    }
-                    case "listEmployees":
-                        company.listEmployees();
-                        break;
-                    case "setupTeam": {
-                        Command command = new SetupTeamCommand(company, parts[1], parts[2]);
-                        command.execute();
-                        undoStack.push(command);
-                        redoStack.clear();
-                        System.out.println("Done.");
-                        break;
-                    }
-                    case "listTeams":
-                        company.listTeams();
-                        break;
-                    case "undo":
-                        if (undoStack.isEmpty()) {
-                            System.out.println("Nothing to undo.");
-                        } else {
-                            Command command = undoStack.pop();
-                            command.undo();
-                            redoStack.push(command);
-                        }
-                        break;
-                    case "redo":
-                        if (redoStack.isEmpty()) {
-                            System.out.println("Nothing to redo.");
-                        } else {
-                            Command command = redoStack.pop();
-                            command.execute();
-                            undoStack.push(command);
-                        }
-                        break;
-                    default:
-                        System.out.println("Unknown command.");
-                }
-            }
-        } catch (FileNotFoundException e) {
-            System.out.println("File not found: " + path);
-        }
-        console.close();
-    }
+
+	public static void main(String[] args) throws FileNotFoundException {
+
+		Scanner in = new Scanner(System.in);
+
+		System.out.print("Please input the file pathname: ");
+		String filepathname = in.nextLine();
+		
+		Scanner inFile = new Scanner(new File(filepathname));
+		
+		//The first command in the file must be to set the system date 
+		//(eg. "startNewDay|01-Jan-2025"); and it cannot be undone
+		String cmdLine1 = inFile.nextLine();
+		String[] cmdLine1Parts = cmdLine1.split("\\|");
+		System.out.println("\n> "+cmdLine1);
+		SystemDate.createTheInstance(cmdLine1Parts[1]);
+		
+		while (inFile.hasNext())		
+		{
+			String cmdLine = inFile.nextLine().trim();
+			
+			//Blank lines exist in data file as separators.  Skip them.
+			if (cmdLine.equals("")) continue;  
+
+			System.out.println("\n> "+cmdLine);
+
+			String[] cmdParts = cmdLine.split("\\|"); 
+			
+			if (cmdParts[0].equals("hire"))
+				(new CmdHire()).execute(cmdParts);
+
+			if (cmdParts[0].equals("listEmployees"))
+				(new CmdListEmployees()).execute(cmdParts);
+
+			if (cmdParts[0].equals("setupTeam"))
+				(new CmdSetupTeam()).execute(cmdParts);
+
+			if (cmdParts[0].equals("startNewDay"))
+				(new CmdstartNewDay()).execute(cmdParts);
+
+			if (cmdParts[0].equals("listTeams"))
+				(new CmdListTeams()).execute(cmdParts);
+
+			if (cmdParts[0].equals("undo"))
+				RecordedCommand.undoOneCommand();
+
+			if (cmdParts[0].equals("redo"))
+				RecordedCommand.redoOneCommand();
+		}
+		inFile.close();
+			
+		in.close();
+	}
 }

@@ -1,20 +1,28 @@
-public class CmdHire implements Command {
-    private final Company company;
-    private final Employee employee;
+public class CmdHire extends RecordedCommand{
 
-    CmdHire(Company company, String name, int annualLeaves) {
-        this.company = company;
-        this.employee = new Employee(name, annualLeaves);
+    private Employee e;
+
+    @Override
+    public void execute(String[] cmdParts) {
+        Company co = Company.getInstance();
+        e = co.createEmployee(cmdParts[1], Integer.parseInt(cmdParts[2]));
+        addUndoCommand(this);
+        clearRedoList();
+        System.out.println("Done.");
     }
 
     @Override
-    public void execute() {
-        company.addEmployee(employee);
+    public void undoMe() {
+        Company co = Company.getInstance();
+        co.removeEmployee(e);
+        addRedoCommand(this);
     }
 
     @Override
-    public void undo() {
-        company.removeEmployee(employee);
+    public void redoMe() {
+        Company co = Company.getInstance();
+        co.addEmployee(e);
+        addUndoCommand(this);
     }
 
 }

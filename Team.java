@@ -11,6 +11,13 @@ public class Team implements Comparable<Team>{
         dateSetup = SystemDate.getInstance().clone();
     }
 
+    public static void list(ArrayList<Team> list)
+    {
+        System.out.printf("%-30s%-10s%-13s\n", "Team Name", "Leader", "Setup Date");
+        for (Team t : list)
+            System.out.printf("%-30s%-10s%-13s\n", t.teamName, t.head.getName(), t.dateSetup);
+    }
+
     @Override
     public int compareTo(Team another) {
         return this.teamName.compareTo(another.teamName);

@@ -32,11 +32,12 @@ public class Employee implements Comparable<Employee> {
  
     @Override
     public int compareTo(Employee another) {
-        if (this.name.equals(another.name))
-            return 0;
-        else if (this.name.compareTo(another.name) > 0)
-            return 1;
-        else
-            return -1;
+        return this.name.compareTo(another.name);
+    }
+
+    public static void list(ArrayList<Employee> allEmployees) {
+        for(Employee e: allEmployees){
+            System.out.printf("%s (Entitled Annual Leaves: %d days)\n", e.name, e.annualLeaves);
+        }
     }
 }

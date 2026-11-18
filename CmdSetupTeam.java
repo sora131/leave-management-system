@@ -1,21 +1,29 @@
-public class CmdSetupTeam implements Command {
-    private final Company company;
-    private final Team team;
+public class CmdSetupTeam extends RecordedCommand{
 
-    CmdSetupTeam(Company company, String teamName, String headName) {
-        this.company = company;
-        this.team = new Team(teamName,
-                company.findEmployee(headName));
+    private Team t;
+
+    @Override
+    public void execute(String[] cmdParts) {
+        Company co = Company.getInstance();
+        t = co.createTeam(cmdParts[1], cmdParts[2]);
+
+        addUndoCommand(this);
+        clearRedoList();
+        System.out.println("Done.");
     }
 
     @Override
-    public void execute() {
-        company.addTeam(team);
+    public void undoMe() {
+        Company co = Company.getInstance();
+        co.removeTeam(t);
+        addRedoCommand(this);
     }
 
     @Override
-    public void undo() {
-        company.removeTeam(team);
+    public void redoMe() {
+        Company co = Company.getInstance();
+        co.addTeam(t);
+        addUndoCommand(this);
     }
 
 }
