@@ -1,4 +1,4 @@
-public class Day implements Cloneable {
+public class Day implements Cloneable, Comparable<Day> {
 
 	private int year;
 	private int month;
@@ -33,10 +33,43 @@ public class Day implements Cloneable {
 		try {
 			copy = (Day) super.clone();
 		} catch (CloneNotSupportedException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 		return copy;
+	}
+
+	public int toInteger() {
+        return year * 10000 + month * 100 + day;
+    }
+
+	@Override
+    public int compareTo(Day other) {
+        if (this.toInteger() == other.toInteger()) {
+			return 0;
+		}else if (this.toInteger() - other.toInteger() > 0) {
+			return 1;
+		}else{
+			return -1;
+		}
+    }
+
+	public Day addDay(int days){
+		Day result = this.clone();
+
+		for(int i = 0; i < days; i++){
+			result.day++;
+
+			if (!valid(result.year, result.month, result.day)) {
+				result.day = 1;
+                result.month++;
+                
+                if (result.month > 12) {
+                    result.month = 1;
+                    result.year++;
+                }
+			}
+		}
+		return result;
 	}
 
 	static public boolean isLeapYear(int y) {
