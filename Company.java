@@ -4,12 +4,14 @@ import java.util.Collections;
 public class Company {
     private ArrayList<Employee> allEmployees;
     private ArrayList<Team> allTeams;
+    private ArrayList<Project> allProjects;
 
     private static Company instance = new Company();
 
     private Company() {
         this.allEmployees = new ArrayList<Employee>();
         this.allTeams = new ArrayList<Team>();
+        this.allProjects = new ArrayList<>();
     }
 
     public static Company getInstance() {
@@ -20,7 +22,7 @@ public class Company {
         Team.list(allTeams);
     }
 
-    public Employee createEmployee(String n, int al) // See how it is called in main()
+    public Employee createEmployee(String n, int al)
     {
         Employee e = new Employee(n, al);
         allEmployees.add(e);
@@ -28,13 +30,20 @@ public class Company {
         return e;
     }
 
-    public Team createTeam(String teamName, String headName) // See how it is called in main()
+    public Team createTeam(String teamName, String headName)
     {
         Employee e = Employee.searchEmployee(allEmployees, headName);
         Team t = new Team(teamName, e);
         allTeams.add(t);
         Collections.sort(allTeams);
         return t;
+    }
+
+    public Project createProject(String c, String startDayStr, int duration){
+        Project p = new Project(c, startDayStr, duration);
+        allProjects.add(p);
+        Collections.sort(allProjects);
+        return p;
     }
 
     public void listEmployees() {
@@ -58,4 +67,13 @@ public class Company {
         allTeams.add(t);
         Collections.sort(allTeams);
     } 
+
+    public void removeProject(Project p){
+        allProjects.remove(p);
+    }
+
+    public void addProject(Project p){
+        allProjects.add(p);
+        Collections.sort(allProjects);
+    }
 }

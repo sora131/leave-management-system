@@ -13,8 +13,6 @@ public class Main {
 		
 		Scanner inFile = new Scanner(new File(filepathname));
 		
-		//The first command in the file must be to set the system date 
-		//(eg. "startNewDay|01-Jan-2025"); and it cannot be undone
 		String cmdLine1 = inFile.nextLine();
 		String[] cmdLine1Parts = cmdLine1.split("\\|");
 		System.out.println("\n> "+cmdLine1);
@@ -24,7 +22,6 @@ public class Main {
 		{
 			String cmdLine = inFile.nextLine().trim();
 			
-			//Blank lines exist in data file as separators.  Skip them.
 			if (cmdLine.equals("")) continue;  
 
 			System.out.println("\n> "+cmdLine);
@@ -45,6 +42,9 @@ public class Main {
 
 			if (cmdParts[0].equals("listTeams"))
 				(new CmdListTeams()).execute(cmdParts);
+
+			if (cmdParts[0].equals("createProject"))
+				(new CmdCreateProject()).execute(cmdParts);
 
 			if (cmdParts[0].equals("undo"))
 				RecordedCommand.undoOneCommand();

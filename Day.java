@@ -28,7 +28,7 @@ public class Day implements Cloneable, Comparable<Day> {
 	}
 
 	@Override
-		public Day clone() {
+	public Day clone() {
 		Day copy=null;
 		try {
 			copy = (Day) super.clone();
@@ -43,17 +43,17 @@ public class Day implements Cloneable, Comparable<Day> {
     }
 
 	@Override
-    public int compareTo(Day other) {
-        if (this.toInteger() == other.toInteger()) {
+    public int compareTo(Day another) {
+        if (this.toInteger() == another.toInteger()) {
 			return 0;
-		}else if (this.toInteger() - other.toInteger() > 0) {
+		}else if (this.toInteger() - another.toInteger() > 0) {
 			return 1;
 		}else{
 			return -1;
 		}
     }
 
-	public Day addDay(int days){
+	public Day addDays(int days){
 		Day result = this.clone();
 
 		for(int i = 0; i < days; i++){
