@@ -4,6 +4,7 @@ public class Team implements Comparable<Team>{
     private String teamName;
     private Employee head;
     private Day dateSetup;
+    private boolean getAssign = false;
  
     public Team(String n, Employee hd) {
         teamName = n;
@@ -32,6 +33,10 @@ public class Team implements Comparable<Team>{
     @Override
     public int compareTo(Team another) {
         return this.teamName.compareTo(another.teamName);
+    }
+
+    public boolean getAssign() {
+        return getAssign;
     }
 
 }

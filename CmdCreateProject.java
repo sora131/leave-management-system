@@ -1,11 +1,20 @@
-public class CmdCreateProject extends RecordedCommand{
+public class CmdCreateProject extends RecordedCommand {
 
     private Project p;
 
     @Override
-    public void execute(String[] cmdParts) {
+    public void execute(String[] cmdParts) throws ExProjectExsit, ExInvalidInput {
         Company co = Company.getInstance();
-        p = co.createProject(cmdParts[1], cmdParts[2], Integer.parseInt(cmdParts[3]));
+
+        if (co.searchProject(cmdParts[1]) != null) {
+            throw new ExProjectExsit();
+        }
+
+        try {
+            p = co.createProject(cmdParts[1], cmdParts[2], Integer.parseInt(cmdParts[3]));
+        } catch (NumberFormatException ex) {
+            throw new ExInvalidInput("Wrong number format for project duration!");
+        }
         addUndoCommand(this);
         clearRedoList();
         System.out.println("Done.");

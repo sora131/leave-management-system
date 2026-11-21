@@ -19,13 +19,12 @@ public class Main {
 		SystemDate.createTheInstance(cmdLine1Parts[1]);
 		while (inFile.hasNext()) {
 			String cmdLine = inFile.nextLine().trim();
-
 			if (cmdLine.equals(""))
 				continue;
 
 			System.out.println("\n> " + cmdLine);
-
 			String[] cmdParts = cmdLine.split("\\|");
+
 			try {
 				if (cmdParts[0].equals("hire"))
 					(new CmdHire()).execute(cmdParts);
@@ -56,14 +55,15 @@ public class Main {
 
 				if (cmdParts[0].equals("redo"))
 					RecordedCommand.redoOneCommand();
-			} catch (ExTeamExsit e){
-				System.out.println(e.getMessage());
 			} catch (ArrayIndexOutOfBoundsException e) {
 				System.out.println("Insufficient command arguments!");
-			} catch (NumberFormatException e){
-				System.out.println("Wrong number format for annual leaves!");
+			} catch (ExEmployeeExsit | ExTeamExsit | ExEmployeeAssigned | ExProjectExsit
+					| ExInvalidInput | ExNotFound e) {
+				System.out.println(e.getMessage());
 			}
 
 		}
+		in.close();
+		inFile.close();
 	}
 }

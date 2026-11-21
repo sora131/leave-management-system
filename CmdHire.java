@@ -3,9 +3,18 @@ public class CmdHire extends RecordedCommand{
     private Employee e;
 
     @Override
-    public void execute(String[] cmdParts) {
+    public void execute(String[] cmdParts) throws ExEmployeeExsit, ExInvalidInput {
         Company co = Company.getInstance();
-        e = co.createEmployee(cmdParts[1], Integer.parseInt(cmdParts[2]));
+        if (co.searchEmployee(cmdParts[1]) != null) {
+            throw new ExEmployeeExsit();
+        }
+        
+        try {
+            e = co.createEmployee(cmdParts[1], Integer.parseInt(cmdParts[2]));
+        } catch (NumberFormatException e) {
+            throw new ExInvalidInput("Wrong number format for annual leaves!");
+        } 
+        
         addUndoCommand(this);
         clearRedoList();
         System.out.println("Done.");
