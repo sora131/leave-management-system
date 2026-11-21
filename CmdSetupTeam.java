@@ -3,9 +3,13 @@ public class CmdSetupTeam extends RecordedCommand{
     private Team t;
 
     @Override
-    public void execute(String[] cmdParts) {
+    public void execute(String[] cmdParts) throws ExTeamExsit {
         Company co = Company.getInstance();
-        t = co.createTeam(cmdParts[1], cmdParts[2]);
+        if (co.searchTeam(cmdParts[1]) == null) {
+            t = co.createTeam(cmdParts[1], cmdParts[2]);
+        }else{
+            throw new ExTeamExsit();
+        }
 
         addUndoCommand(this);
         clearRedoList();

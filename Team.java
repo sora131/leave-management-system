@@ -10,16 +10,28 @@ public class Team implements Comparable<Team>{
         head = hd;
         dateSetup = SystemDate.getInstance().clone();
     }
+    
+    public String getTeamNameAndLeader() {
+        return String.format("%s (%s)", teamName, head.getName());
+    }
+    public String getTeamName(){
+        return teamName;
+    }
+
+    public Employee getTeamHead(){
+        return head;
+    }
 
     public static void list(ArrayList<Team> list)
     {
-        System.out.printf("%-30s%-10s%-13s\n", "Team Name", "Leader", "Setup Date");
+        System.out.printf("%-15s%-10s%-13s\n", "Team Name", "Leader", "Setup Date");
         for (Team t : list)
-            System.out.printf("%-30s%-10s%-13s\n", t.teamName, t.head.getName(), t.dateSetup);
+            System.out.printf("%-15s%-10s%-13s\n", t.teamName, t.head.getName(), t.dateSetup);
     }
 
     @Override
     public int compareTo(Team another) {
         return this.teamName.compareTo(another.teamName);
     }
+
 }

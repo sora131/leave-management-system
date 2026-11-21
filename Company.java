@@ -76,4 +76,26 @@ public class Company {
         allProjects.add(p);
         Collections.sort(allProjects);
     }
+
+    public void listProject(){
+        Project.list(allProjects);
+    }
+    
+    public Project searchProject(String code) {
+        for (Project p : allProjects) {
+            if (p.getCode().equals(code)) {
+                return p;
+            }
+        }
+        return null;
+    }
+
+    public Team searchTeam(String target){
+        for(Team t: allTeams){
+            if (t.getTeamName().equals(target)) {
+                return t;
+            }
+        }
+        return null;
+    }
 }
