@@ -3,10 +3,12 @@ import java.util.ArrayList;
 public class Employee implements Comparable<Employee> {
     private String name;
     private int annualLeaves;
+    private int remainAnnualLeave;
  
     public Employee(String n, int yle) {
         name = n;
         annualLeaves = yle;
+        remainAnnualLeave = annualLeaves;
     }
  
     public String getName() {
@@ -40,4 +42,23 @@ public class Employee implements Comparable<Employee> {
             System.out.printf("%s (Entitled Annual Leaves: %d days)\n", e.name, e.annualLeaves);
         }
     }
+
+    public boolean takeLeave(int days) {
+        if (days <= remainAnnualLeave) {
+            remainAnnualLeave -= days;
+            return true;
+        }else{
+            return false;
+        }
+        
+    }
+
+    public void addAnnualLeave(int days){
+        remainAnnualLeave += days;
+    }
+    
+    public int getRemainAnnualLeave() {
+        return remainAnnualLeave;
+    }
 }
+

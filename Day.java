@@ -23,7 +23,7 @@ public class Day implements Cloneable, Comparable<Day> {
 	}
 
 	@Override
-		public String toString() {
+	public String toString() {
 		return day+"-"+ MonthNames.substring((month-1)*3,(month)*3) + "-"+ year;
 	}
 

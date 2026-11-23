@@ -5,6 +5,7 @@ public class Company {
     private ArrayList<Employee> allEmployees;
     private ArrayList<Team> allTeams;
     private ArrayList<Project> allProjects;
+    private ArrayList<Leave> allLeaves;
 
     private static Company instance = new Company();
 
@@ -12,6 +13,7 @@ public class Company {
         this.allEmployees = new ArrayList<Employee>();
         this.allTeams = new ArrayList<Team>();
         this.allProjects = new ArrayList<>();
+        this.allLeaves = new ArrayList<>();
     }
 
     public static Company getInstance() {
@@ -116,6 +118,22 @@ public class Company {
 
     public void listProject(){
         Project.list(allProjects);
+    }
+
+    public Leave createLeave(String strDay, String endDay) {
+        Leave l = new Leave(strDay, endDay);
+        allLeaves.add(l);
+        Collections.sort(allLeaves);
+        return l;
+    }
+
+    public void removeLeave(Leave l){
+        allLeaves.remove(l);
+    }
+
+    public void addLeave(Leave l){
+        allLeaves.add(l);
+        Collections.sort(allLeaves);
     }
 
 }

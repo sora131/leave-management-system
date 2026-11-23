@@ -50,6 +50,9 @@ public class Main {
 				if (cmdParts[0].equals("assign"))
 					(new CmdAssign()).execute(cmdParts);
 
+				if (cmdParts[0].equals("takeLeave"))
+					(new CmdTakeLeave()).execute(cmdParts);
+
 				if (cmdParts[0].equals("undo"))
 					RecordedCommand.undoOneCommand();
 
