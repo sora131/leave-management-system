@@ -1,0 +1,16 @@
+public class CmdListLeaves implements Command {
+
+    Employee e;
+
+    @Override
+    public void execute(String[] cmdParts) {
+        Company co = Company.getInstance();
+        if (cmdParts.length == 1) {
+            co.listAllLeave();
+        } else {
+            e = co.searchEmployee(cmdParts[1]);
+            co.listEmployeesLeave(e);
+        }
+    }
+
+}

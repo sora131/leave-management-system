@@ -53,6 +53,9 @@ public class Main {
 				if (cmdParts[0].equals("takeLeave"))
 					(new CmdTakeLeave()).execute(cmdParts);
 
+				if (cmdParts[0].equals("listLeaves"))
+					(new CmdListLeaves()).execute(cmdParts);
+
 				if (cmdParts[0].equals("undo"))
 					RecordedCommand.undoOneCommand();
 

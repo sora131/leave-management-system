@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 public class Leave implements Comparable<Leave> {
     private Day startDay;
     private Day endDay;

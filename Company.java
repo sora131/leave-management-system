@@ -136,4 +136,12 @@ public class Company {
         Collections.sort(allLeaves);
     }
 
+	// public void listAllLeave() {
+	// 	Leave.list(allLeaves);
+	// }
+
+    public void listEmployeesLeave(Employee e) {
+        System.out.printf("%s: ", e.getName());
+    }
+
 }

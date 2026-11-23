@@ -60,5 +60,9 @@ public class Employee implements Comparable<Employee> {
     public int getRemainAnnualLeave() {
         return remainAnnualLeave;
     }
+
+    public void listLeaves() {
+        
+    }
 }
 
