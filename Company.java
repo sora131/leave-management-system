@@ -117,6 +117,7 @@ public class Company {
 
     public void listAllLeaves() {
         for (Employee e : allEmployees) {
+            System.out.printf("%s: ", e.getName());
             e.listLeaves();
         }
     }

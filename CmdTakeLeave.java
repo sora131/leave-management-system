@@ -7,13 +7,21 @@ public class CmdTakeLeave extends RecordedCommand {
     @Override
     public void execute(String[] cmdParts){
         Company co = Company.getInstance();
-        e = co.searchEmployee(cmdParts[1]);
-        l = new Leave(cmdParts[2], cmdParts[3]);
-        e.addLeave(l);
+        try {
+            e = co.searchEmployee(cmdParts[1]);
+            l = new Leave(cmdParts[2], cmdParts[3]);
+
+            e.checkOverlapped(l);
+            e.checkSufficientLeaves(l);
+            
+            e.addLeave(l);
+            addUndoCommand(this);
+            clearRedoList();
+            System.out.printf("Done.  %s's remaining annual leave: %d days\n", e.getName(), e.getRemainingLeaves());
+        } catch (ExOverlappedLeaves | ExInsufficientLeaves ex) {
+            System.out.println(ex.getMessage());
+        }
         
-        addUndoCommand(this);
-        clearRedoList();
-        System.out.printf("Done.  %s's remaining annual leave: %d days\n", e.getName(), e.getRemainingLeaves());
     }
 
     @Override

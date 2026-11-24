@@ -50,6 +50,23 @@ public class Employee implements Comparable<Employee> {
         leaves.remove(leave);
     }
 
+    public void checkOverlapped(Leave newLeave) throws ExOverlappedLeaves {
+        for (Leave existing : leaves) {
+            if (newLeave.getStartDay().compareTo(existing.getEndDay()) <= 0 &&
+                    newLeave.getEndDay().compareTo(existing.getStartDay()) >= 0) {
+                throw new ExOverlappedLeaves();
+            }
+        }
+    }
+
+    public void checkSufficientLeaves(Leave newLeave) throws ExInsufficientLeaves {
+        int needed = newLeave.getDayCount();
+        int remaining = getRemainingLeaves();
+        if (needed > remaining) {
+            throw new ExInsufficientLeaves(remaining);
+        }
+    }
+
     public int getRemainingLeaves() {
         int used = 0;
         for (Leave l : leaves) {
