@@ -125,8 +125,4 @@ public class Company {
         e.listLeaves();
     }
 
-    public void addLeave(Leave l) {
-        
-    }
-
 }

@@ -56,6 +56,12 @@ public class Main {
 				if (cmdParts[0].equals("listLeaves"))
 					(new CmdListLeaves()).execute(cmdParts);
 
+				if (cmdParts[0].equals("joinTeam"))
+					(new CmdJoinTeam()).execute(cmdParts);
+
+				if (cmdParts[0].equals("listTeamMembers"))
+					(new CmdListTeamMembers()).execute(cmdParts);
+
 				if (cmdParts[0].equals("undo"))
 					RecordedCommand.undoOneCommand();
 
