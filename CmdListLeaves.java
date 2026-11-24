@@ -9,6 +9,7 @@ public class CmdListLeaves implements Command {
             co.listAllLeaves();
         } else {
             e = co.searchEmployee(cmdParts[1]);
+            System.out.printf("%s: ", e.getName());
             co.listLeavesForEmployee(e);
         }
     }

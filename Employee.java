@@ -30,9 +30,8 @@ public class Employee implements Comparable<Employee> {
         ArrayList<Leave> currentLeaves = getCurrentAndComingLeaves();
 
         if (currentLeaves.isEmpty()) {
-            System.out.println(name + ": --");
+            System.out.println("--");
         } else {
-            System.out.print(name + ": ");
             for (int i = 0; i < currentLeaves.size(); i++) {
                 if (i > 0)
                     System.out.print(", ");
