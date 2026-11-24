@@ -37,7 +37,7 @@ public class Team implements Comparable<Team> {
     }
 
     public boolean isTeamHead(Employee e) {
-        return head == e;
+        return head.equals(e);
     }
 
     public void getAllTeamMembers() {
@@ -49,7 +49,7 @@ public class Team implements Comparable<Team> {
             String role;
             if (e.equals(head)) {
                 role = "Leader";
-            }else{
+            } else {
                 role = "Member";
             }
             System.out.printf("%-10s%-10s", role, e.getName());
@@ -58,7 +58,7 @@ public class Team implements Comparable<Team> {
     }
 
     public boolean hasMember(Employee e) {
-        if (head == e) {
+        if (head.equals(e)) {
             return true;
         }
         return members.contains(e);
@@ -74,9 +74,4 @@ public class Team implements Comparable<Team> {
     public int compareTo(Team another) {
         return this.teamName.compareTo(another.teamName);
     }
-
-    public boolean getAssign() {
-        return getAssign;
-    }
-
 }

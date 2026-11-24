@@ -47,9 +47,8 @@ public class Company {
         allEmployees.remove(e);
     }
 
-    public Team createTeam(String teamName, String headName) {
-        Employee e = Employee.searchEmployee(allEmployees, headName);
-        Team t = new Team(teamName, e);
+    public Team createTeam(String teamName, Employee head) {
+        Team t = new Team(teamName, head);
         allTeams.add(t);
         Collections.sort(allTeams);
         return t;
@@ -64,9 +63,17 @@ public class Company {
         return null;
     }
 
-    public Team leaderInTeam(String target) {
+    public void checkEmployeeNotAssigned(Employee target) throws ExEmployeeAssigned {
         for (Team t : allTeams) {
-            if (t.getTeamHead().getName().equals(target)) {
+            if (t.hasMember(target)) {
+                throw new ExEmployeeAssigned(t, target);
+            }
+        }
+    }
+
+    public Team findTeamWithLeader(Employee head) {
+        for (Team t : allTeams) {
+            if (t.getTeamHead().getName().equals(head)) {
                 return t;
             }
         }

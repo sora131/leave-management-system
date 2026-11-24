@@ -1,4 +1,4 @@
-public class CmdListEmployees implements Command{
+public class CmdListEmployees implements Command {
 
     @Override
     public void execute(String[] cmdParts) {

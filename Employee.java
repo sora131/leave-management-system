@@ -54,7 +54,7 @@ public class Employee implements Comparable<Employee> {
         for (Leave existing : leaves) {
             if (newLeave.getStartDay().compareTo(existing.getEndDay()) <= 0 &&
                     newLeave.getEndDay().compareTo(existing.getStartDay()) >= 0) {
-                throw new ExOverlappedLeaves();
+                throw new ExOverlappedLeaves(existing);
             }
         }
     }

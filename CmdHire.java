@@ -1,4 +1,4 @@
-public class CmdHire extends RecordedCommand{
+public class CmdHire extends RecordedCommand {
 
     private Employee e;
 
@@ -8,13 +8,13 @@ public class CmdHire extends RecordedCommand{
         if (co.searchEmployee(cmdParts[1]) != null) {
             throw new ExEmployeeExsit();
         }
-        
+
         try {
             e = co.createEmployee(cmdParts[1], Integer.parseInt(cmdParts[2]));
         } catch (NumberFormatException e) {
             throw new ExInvalidInput("Wrong number format for annual leaves!");
-        } 
-        
+        }
+
         addUndoCommand(this);
         clearRedoList();
         System.out.println("Done.");

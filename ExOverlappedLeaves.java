@@ -1,6 +1,6 @@
 public class ExOverlappedLeaves extends Exception {
 
-    public ExOverlappedLeaves() {
-        super("The leave is overlapped with an existing leave period!");
+    public ExOverlappedLeaves(Leave l) {
+        super("Leave overlapped: The leave period " + l + " is found!");
     }
 }

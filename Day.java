@@ -5,11 +5,11 @@ public class Day implements Cloneable, Comparable<Day> {
 	private int day;
 	private static final String MonthNames = "JanFebMarAprMayJunJulAugSepOctNovDec";
 
-	public void set(String sDay) { 
+	public void set(String sDay) {
 		String[] sDayParts = sDay.split("-");
 		this.day = Integer.parseInt(sDayParts[0]);
 		this.year = Integer.parseInt(sDayParts[2]);
-		this.month = MonthNames.indexOf(sDayParts[1])/3+1;
+		this.month = MonthNames.indexOf(sDayParts[1]) / 3 + 1;
 	}
 
 	public Day(String sDay) {
@@ -24,12 +24,12 @@ public class Day implements Cloneable, Comparable<Day> {
 
 	@Override
 	public String toString() {
-		return day+"-"+ MonthNames.substring((month-1)*3,(month)*3) + "-"+ year;
+		return day + "-" + MonthNames.substring((month - 1) * 3, (month) * 3) + "-" + year;
 	}
 
 	@Override
 	public Day clone() {
-		Day copy=null;
+		Day copy = null;
 		try {
 			copy = (Day) super.clone();
 		} catch (CloneNotSupportedException e) {
@@ -39,34 +39,34 @@ public class Day implements Cloneable, Comparable<Day> {
 	}
 
 	public int toInteger() {
-        return year * 10000 + month * 100 + day;
-    }
+		return year * 10000 + month * 100 + day;
+	}
 
 	@Override
-    public int compareTo(Day another) {
-        if (this.toInteger() == another.toInteger()) {
+	public int compareTo(Day another) {
+		if (this.toInteger() == another.toInteger()) {
 			return 0;
-		}else if (this.toInteger() - another.toInteger() > 0) {
+		} else if (this.toInteger() - another.toInteger() > 0) {
 			return 1;
-		}else{
+		} else {
 			return -1;
 		}
-    }
+	}
 
-	public Day addDays(int days){
+	public Day addDays(int days) {
 		Day result = this.clone();
 
-		for(int i = 0; i < days; i++){
+		for (int i = 0; i < days; i++) {
 			result.day++;
 
 			if (!valid(result.year, result.month, result.day)) {
 				result.day = 1;
-                result.month++;
-                
-                if (result.month > 12) {
-                    result.month = 1;
-                    result.year++;
-                }
+				result.month++;
+
+				if (result.month > 12) {
+					result.month = 1;
+					result.year++;
+				}
 			}
 		}
 		return result;
