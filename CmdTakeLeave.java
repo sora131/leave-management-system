@@ -8,25 +8,23 @@ public class CmdTakeLeave extends RecordedCommand {
     public void execute(String[] cmdParts){
         Company co = Company.getInstance();
         e = co.searchEmployee(cmdParts[1]);
-        l = co.createLeave(cmdParts[2], cmdParts[3]);
-        if (e.takeLeave(l.getDayCount())) {
-            System.out.printf("Done.  %s's remaining annual leave: %d days\n", e.getName(), e.getRemainAnnualLeave());
-        }
+        l = new Leave(cmdParts[2], cmdParts[3]);
+        e.addLeave(l);
+        
+        addUndoCommand(this);
+        clearRedoList();
+        System.out.printf("Done.  %s's remaining annual leave: %d days\n", e.getName(), e.getRemainingLeaves());
     }
 
     @Override
     public void undoMe() {
-        Company co = Company.getInstance();
-        co.removeLeave(l);
-        e.addAnnualLeave(l.getDayCount());
+        e.removeLeave(l);
         addRedoCommand(this);
     }
 
     @Override
     public void redoMe() {
-        Company co = Company.getInstance();
-        co.addLeave(l);
-        e.takeLeave(l.getDayCount());
+        e.addLeave(l);
         addUndoCommand(this);
     }
 

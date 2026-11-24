@@ -30,7 +30,6 @@ public class CmdAssign extends RecordedCommand {
     @Override
     public void redoMe() {
         p.assignTeam(t);
-        ;
         addUndoCommand(this);
     }
 }

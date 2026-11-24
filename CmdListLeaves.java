@@ -6,10 +6,10 @@ public class CmdListLeaves implements Command {
     public void execute(String[] cmdParts) {
         Company co = Company.getInstance();
         if (cmdParts.length == 1) {
-            co.listAllLeave();
+            co.listAllLeaves();
         } else {
             e = co.searchEmployee(cmdParts[1]);
-            co.listEmployeesLeave(e);
+            co.listLeavesForEmployee(e);
         }
     }
 

@@ -1,5 +1,3 @@
-import java.util.ArrayList;
-
 public class Leave implements Comparable<Leave> {
     private Day startDay;
     private Day endDay;
@@ -20,7 +18,7 @@ public class Leave implements Comparable<Leave> {
     public int getDayCount() {
         int count = 0;
         Day current = startDay.clone();
-        
+
         while (current.compareTo(endDay) <= 0) {
             count++;
             current = current.addDays(1);
