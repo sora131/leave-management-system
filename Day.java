@@ -83,6 +83,45 @@ public class Day implements Cloneable, Comparable<Day> {
 			return false;
 	}
 
+	public Day subtractDays(int days) {
+		Day result = this.clone();
+
+		for (int i = 0; i < days; i++) {
+			result.day--;
+
+			if (!valid(result.year, result.month, result.day)) {
+				result.month--;
+				if (result.month < 1) {
+					result.month = 12;
+					result.year--;
+				}
+
+				switch (result.month) {
+					case 1:
+					case 3:
+					case 5:
+					case 7:
+					case 8:
+					case 10:
+					case 12:
+						result.day = 31;
+						break;
+					case 4:
+					case 6:
+					case 9:
+					case 11:
+						result.day = 30;
+						break;
+					case 2:
+						result.day = isLeapYear(result.year) ? 29 : 28;
+						break;
+				}
+			}
+		}
+
+		return result;
+	}
+
 	static public boolean valid(int y, int m, int d) {
 		if (m < 1 || m > 12 || d < 1)
 			return false;
@@ -107,5 +146,17 @@ public class Day implements Cloneable, Comparable<Day> {
 					return d <= 28;
 		}
 		return false;
+	}
+
+	public int dayDifference(Day another) {
+		int count = 1;
+		Day current = this.clone();
+
+		while (current.compareTo(another) < 0) {
+			current = current.addDays(1);
+			count++;
+		}
+
+		return count;
 	}
 }

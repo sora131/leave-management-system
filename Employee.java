@@ -75,6 +75,10 @@ public class Employee implements Comparable<Employee> {
         return annualLeaves - used;
     }
 
+    public ArrayList<Leave> getAllLeaves() {
+        return leaves;
+    }
+
     @Override
     public String toString() {
         if (annualLeaves == 0) {

@@ -18,7 +18,7 @@ public class Project implements Comparable<Project> {
             if (p.team == null) {
                 System.out.printf("%-9s%-13s%-13s%-13s\n", p.code, p.startDay, p.endDay, "--");
             } else {
-                System.out.printf("%-9s%-13s%-13s%-13s\n", p.code, p.startDay, p.endDay, p.team.getTeamNameAndLeader());
+                System.out.printf("%-9s%-13s%-13s%-13s\n", p.code, p.startDay, p.endDay, p.team.getTeamNameAndMember());
             }
         }
     }
@@ -37,7 +37,39 @@ public class Project implements Comparable<Project> {
         return code;
     }
 
-    public String getCode() {
-        return code;
+    public String getDate(){
+        return this.startDay + " to " + this.endDay;
+    }
+
+    public String getFinalDate() {
+        return this.getFinalStageStart() + " to " + this.endDay;
+    }
+
+    public Day getFinalStageStart() {
+        Day finalStart = endDay.subtractDays(4);
+
+        if (finalStart.compareTo(startDay) < 0) {
+            return startDay.clone();
+        }
+        return finalStart;
+    }
+
+    public Day getStartDay() {
+        return startDay;
+    }
+
+    public Day getEndDay() {
+        return endDay;
+    }
+
+    public Team getTeam() {
+        return team;
+    }
+
+    public boolean overlapsFinalStage(Leave leave) {
+        Day finalStart = getFinalStageStart();
+        Day finalEnd = endDay;
+
+        return leave.getStartDay().compareTo(finalEnd) <= 0 && leave.getEndDay().compareTo(finalStart) >= 0;
     }
 }

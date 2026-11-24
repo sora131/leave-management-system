@@ -4,7 +4,7 @@ public class CmdTakeLeave extends RecordedCommand {
     private Leave l;
 
     @Override
-    public void execute(String[] cmdParts) {
+    public void execute(String[] cmdParts) throws ExLeaveInFinalStage {
         Company co = Company.getInstance();
         try {
             e = co.searchEmployee(cmdParts[1]);
@@ -12,6 +12,7 @@ public class CmdTakeLeave extends RecordedCommand {
 
             e.checkOverlapped(l);
             e.checkSufficientLeaves(l);
+            co.checkLeaveInFinalStage(e, l);
 
             e.addLeave(l);
             addUndoCommand(this);

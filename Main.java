@@ -62,6 +62,9 @@ public class Main {
 				if (cmdParts[0].equals("listTeamMembers"))
 					(new CmdListTeamMembers()).execute(cmdParts);
 
+				if (cmdParts[0].equals("suggestProjectTeam"))
+					(new CmdSuggestProjectTeam()).execute(cmdParts);
+
 				if (cmdParts[0].equals("undo"))
 					RecordedCommand.undoOneCommand();
 
@@ -70,7 +73,7 @@ public class Main {
 			} catch (ArrayIndexOutOfBoundsException e) {
 				System.out.println("Insufficient command arguments!");
 			} catch (ExEmployeeExsit | ExTeamExsit | ExEmployeeAssigned | ExProjectExsit
-					| ExInvalidInput | ExNotFound e) {
+					| ExInvalidInput | ExNotFound | ExLeaveInFinalStage e) {
 				System.out.println(e.getMessage());
 			}
 

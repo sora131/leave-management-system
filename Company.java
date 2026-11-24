@@ -95,11 +95,65 @@ public class Company {
 
     public Project searchProject(String code) {
         for (Project p : allProjects) {
-            if (p.getCode().equals(code)) {
+            if (p.toString().equals(code)) {
                 return p;
             }
         }
         return null;
+    }
+
+    public ArrayList<Project> getAllProjects() {
+        return allProjects;
+    }
+
+    public Team findSuitableTeam(Project p) {
+        return findMostSuitableTeam(p, allProjects);
+    }
+
+    public Team findMostSuitableTeam(Project p, ArrayList<Project> allProjects) {
+
+        Team bestTeam = null;
+        double lowestLoadingFactor = Double.MAX_VALUE;
+
+        for (Team team : allTeams) {
+            double loadingFactor = team.getPredictedLoadingFactor(p, allProjects);
+
+            if (loadingFactor < lowestLoadingFactor || (loadingFactor == lowestLoadingFactor && bestTeam != null
+                    && team.getTeamName().compareTo(bestTeam.getTeamName()) < 0)) {
+                lowestLoadingFactor = loadingFactor;
+                bestTeam = team;
+            }
+        }
+
+        return bestTeam;
+    }
+
+    public void suggestProjectTeam(Project p) {
+        Team bestTeam = findSuitableTeam(p);
+
+        System.out.printf("During the period of project %s (%s):\n", p, p.getDate());
+
+        System.out.print("  Average manpower (m) and count of existing projects (p) of each team:\n");
+
+        for (Team team : allTeams) {
+            double manpower = team.getAverageManpower(p, null);
+
+            double projectCount = team.getAverageProjectCount(p, allProjects);
+
+            System.out.printf("    %s: m = %.2f workers, p = %.2f projects\n", team.getTeamName(), manpower,
+                    projectCount);
+        }
+
+        System.out.printf("  Projected loading factor when a team takes this project %s:\n", p);
+
+        for (Team team : allTeams) {
+            double loadingFactor = team.getPredictedLoadingFactor(p, allProjects);
+
+            System.out.printf("    %s: (p+1)/m = %.2f\n", team.getTeamName(), loadingFactor);
+        }
+
+        System.out.printf("Conclusion: %s should be assigned to %s for best balancing of loading\n", p,
+                bestTeam.getTeamName());
     }
 
     public Project createProject(String c, String startDayStr, int duration) {
@@ -120,6 +174,18 @@ public class Company {
 
     public void listProject() {
         Project.list(allProjects);
+    }
+
+    public void checkLeaveInFinalStage(Employee employee, Leave leave)
+            throws ExLeaveInFinalStage {
+
+        for (Project project : allProjects) {
+            Team team = project.getTeam();
+
+            if (team != null && team.hasMember(employee) && project.overlapsFinalStage(leave)) {
+                throw new ExLeaveInFinalStage(project);
+            }
+        }
     }
 
     public void listAllLeaves() {
